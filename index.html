@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#796254">
+  <title>Chahana &amp; Aryan</title>
+
+  <link rel="preload" as="image" href="assets/img/poster.jpg">
+  <link rel="preload" as="image" href="assets/avatar/avatar-poster.webp">
+  <link rel="prefetch" href="invitation/index.html">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== BACKGROUND VIDEO ===== -->
+  <div class="video-bg" id="videoBg" data-portrait="fit" aria-hidden="true">
+    <video id="bgVideo"
+           class="video-bg__media"
+           poster="assets/img/poster.jpg"
+           autoplay muted loop playsinline webkit-playsinline
+           preload="auto"
+           disablepictureinpicture
+           disableremoteplayback>
+      <source src="assets/video/mandap-wind-bg.mp4" type="video/mp4">
+    </video>
+    <div class="video-bg__scrim"></div>
+  </div>
+
+  <!-- ===== AVATAR (transparent video, centred, muted, no frame / no crop) ===== -->
+  <div class="avatar" id="avatar" aria-hidden="true">
+    <img class="avatar__poster" id="avatarPoster" src="assets/avatar/avatar-poster.webp" alt="">
+    <canvas class="avatar__canvas" id="avatarCanvas" width="720" height="1280"></canvas>
+    <!-- colour on top half, transparency mask on bottom half; drawn to the canvas by js/avatar.js -->
+    <video id="avatarVideo" src="assets/avatar/avatar-stacked.mp4"
+           muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
+  </div>
+
+  <!-- ===== SOUND BUTTON (icon only) — controls the background video's sound ===== -->
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">
+    <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- ===== CONTINUE TO PAGE 2 (icon only). Also: scroll down / swipe up / press Enter ===== -->
+  <a class="next" id="nextBtn" href="invitation/index.html" aria-label="Open the invitation">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script src="js/avatar.js"></script>
+</body>
+</html>
