@@ -18,6 +18,13 @@
 .names text{font-family:"DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:.01em;opacity:0;animation:nm-in 1.6s .7s ease-out forwards}
 @keyframes nm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.names text{animation:none!important;opacity:1}}
+/* laptop / desktop only: landing text on the left side */
+@media (min-width:900px) and (orientation:landscape) and (min-height:521px){
+  .hero{right:auto;left:0;width:56vw;padding:0 0 0 clamp(2.5rem,6vw,6rem);text-align:left}
+  .hero__names{justify-content:flex-start}
+  .names--wide{width:min(42vw,900px)}
+  .hero__rule{margin-left:0;margin-right:auto;transform-origin:left center}
+}
 </style>
 </head>
 <body>
