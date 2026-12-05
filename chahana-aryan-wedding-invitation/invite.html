@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2d3cc">
+<title>The Invitation · Chahana &amp; Aryan</title>
+<style>
+@font-face{font-family:Suite;src:url(invitation/fonts/CrimsonText-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--maroon:#6f2224;--vh:100svh}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f2d3cc;color:var(--maroon);font:600 18px/1.35 Suite,"Crimson Text",Georgia,serif;-webkit-font-smoothing:antialiased}
+main{height:100vh;height:var(--vh);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;animation:in 1.2s ease both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.card{position:relative;aspect-ratio:1241/1754;width:min(92vw,calc((var(--vh) - 96px) * 1241 / 1754));box-shadow:0 14px 34px #4a251533}
+.card img{display:block;width:100%;height:100%}
+#scratch{position:absolute;left:11.6%;top:27.2%;width:34.4%;height:15.6%;touch-action:none;cursor:crosshair;transition:opacity .8s}
+#scratch.done{opacity:0;pointer-events:none}
+.hint{margin:12px 0 0;min-height:1.4em;text-align:center;letter-spacing:.06em}
+.back{position:fixed;top:calc(.9rem + env(safe-area-inset-top));left:.9rem;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff9;border:1px solid #6f222459;text-decoration:none;color:var(--maroon)}
+.back svg{width:24px;height:24px}
+</style></head>
+<body>
+<main>
+  <div class="card"><img src="invitation/img/invitation.jpg" alt="Wedding invitation of Chahana with Aryan, 21st and 22nd February 2027, Ramada Resort, Udaipur, Rajasthan" width="1241" height="1754"><canvas id="scratch" aria-hidden="true"></canvas></div>
+  <p class="hint" id="hint">Scratch to reveal</p>
+</main>
+<a class="back" href="celebrations.html?skip" aria-label="Back to the celebrations"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script>
+(() => {
+const cv = document.getElementById('scratch'), cx = cv.getContext('2d'), hint = document.getElementById('hint');
+let S = {}, down = null, moves = 0;
+try { S = JSON.parse(localStorage.ca || '{}'); } catch (e) {}
+function done() { S.s = true; try { localStorage.ca = JSON.stringify(S); } catch (e) {} cv.classList.add('done'); hint.textContent = 'With love, Chahana & Aryan'; }
+function paint() {
+  if (S.s) return;
+  const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d,0,0,d,0,0);
+  const w = r.width, h = r.height;
+  cx.globalCompositeOperation = 'source-over'; cx.fillStyle = '#741e21'; cx.fillRect(0,0,w,h);
+  cx.strokeStyle = '#c79a55'; cx.lineWidth = .7;
+  for (let x = -h; x < w + h; x += 16) { cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x+h,h); cx.moveTo(x,0); cx.lineTo(x-h,h); cx.stroke(); }
+  cx.lineWidth = 1.5; cx.strokeRect(5,5,w-10,h-10); cx.strokeRect(9,9,w-18,h-18);
+}
+function rub(e) {
+  const r = cv.getBoundingClientRect(), p = [e.clientX - r.left, e.clientY - r.top];
+  cx.globalCompositeOperation = 'destination-out'; cx.lineCap = 'round'; cx.lineWidth = Math.max(28, r.width * .2);
+  cx.beginPath(); cx.moveTo(...(down || p)); cx.lineTo(p[0] + .1, p[1]); cx.stroke(); down = p;
+  if (++moves % 6 === 0) check();
+}
+function check() {
+  const d = cx.getImageData(0,0,cv.width,cv.height).data; let c = 0, t = 0;
+  for (let i = 3; i < d.length; i += 64) { t++; if (d[i] < 50) c++; }
+  if (c / t > .5) { done(); navigator.vibrate && navigator.vibrate(30); }
+}
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); down = null; rub(e); };
+cv.onpointermove = e => { if (cv.hasPointerCapture(e.pointerId)) rub(e); };
+cv.onpointerup = cv.onpointercancel = () => { down = null; if (!S.s) check(); };
+if (S.s) { cv.classList.add('done'); hint.textContent = 'With love, Chahana & Aryan'; } else { paint(); addEventListener('load', paint); }
+/* scroll / swipe up goes back to the Celebrations */
+let ty = null;
+addEventListener('wheel', e => { if (e.deltaY < -20) location.href = 'celebrations.html?skip'; }, { passive:true });
+addEventListener('touchstart', e => { ty = e.touches[0].target === cv ? null : e.touches[0].clientY; }, { passive:true });
+addEventListener('touchend', e => { if (ty !== null && e.changedTouches[0].clientY - ty > 60) location.href = 'celebrations.html?skip'; ty = null; }, { passive:true });
+})();
+</script>
+</body></html>

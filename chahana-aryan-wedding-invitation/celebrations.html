@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Celebrations · Chahana &amp; Aryan</title>
+<link rel="stylesheet" href="css/celebrations.css"></head>
+<body>
+<main class="stage">
+  <header class="head" id="head">
+    <p class="eyebrow">20 — 22 February 2027 · Udaipur</p>
+    <h1>The Celebrations</h1>
+    <p class="sub">Every moment, a memory. Every celebration, a story.</p>
+    <svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6h46M74 6h46" stroke="#b98a45" stroke-width=".8"/><path d="M60 1l5 5-5 5-5-5z" fill="none" stroke="#b98a45"/></svg>
+  </header>
+  <div id="grid"></div>
+  <p class="hint" id="hint">Choose a card to open the full invitation</p>
+  <a class="arrow" id="arrow" href="invite.html" aria-label="Open the invitation"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="back" href="index.html" aria-label="Back to the landing page"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</main>
+
+<div id="gift" aria-hidden="true"><i class="gl"></i><i class="gr"></i><b class="rb rh"></b><b class="rb rv"></b><b class="knot"></b><span class="mono">C &amp; A</span></div>
+<canvas id="curtain" aria-hidden="true"></canvas>
+<button id="skip" type="button">Skip intro</button>
+
+<div id="v" hidden role="dialog" aria-modal="true">
+  <div class="vbar"><button id="vp" aria-label="Previous">‹</button><span id="vt"></span><span><button id="vn" aria-label="Next">›</button><button id="vc" aria-label="Close">×</button></span></div>
+  <div class="vimg"><img id="big" alt=""></div>
+</div>
+<script src="js/celebrations.js"></script>
+</body></html>
