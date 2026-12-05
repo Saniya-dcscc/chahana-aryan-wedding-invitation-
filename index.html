@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2d3cc">
+  <title>Chahana &amp; Aryan</title>
+  <link rel="preload" as="image" href="assets/img/poster.jpg">
+  <link rel="preload" as="image" href="assets/avatar/avatar-poster.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= PAGE 1 : LANDING (full screen) ================= -->
+<section class="screen landing" id="landing">
+  <div class="video-bg" aria-hidden="true">
+    <video id="bgVideo" class="video-bg__media" poster="assets/img/poster.jpg"
+           autoplay muted loop playsinline webkit-playsinline preload="auto"
+           disablepictureinpicture disableremoteplayback>
+      <source src="assets/video/mandap-wind-bg.mp4" type="video/mp4">
+    </video>
+    <div class="video-bg__scrim"></div>
+  </div>
+
+  <!-- couple stands on the aisle at the very bottom of the scene -->
+  <div class="avatar" id="avatar" aria-hidden="true">
+    <img class="avatar__poster" id="avatarPoster" src="assets/avatar/avatar-poster.webp" alt="">
+    <canvas class="avatar__canvas" id="avatarCanvas" width="720" height="1280"></canvas>
+    <video id="avatarVideo" src="assets/avatar/avatar-stacked.mp4" muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
+  </div>
+  <!-- warm foreground haze + petals in front of the couple's feet so they sit IN the scene -->
+  <div class="ground" aria-hidden="true"></div>
+
+  <a class="next" id="nextBtn" href="#invite" aria-label="Open the invitation">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<!-- ================= PAGE 2 : INVITATION ================= -->
+<section class="screen pink invite" id="invite">
+  <div class="card" id="main">
+    <img src="invitation/img/invitation.jpg" alt="Wedding invitation of Chahana with Aryan, 21st and 22nd February 2027, Ramada Resort, Udaipur, Rajasthan" width="1241" height="1754">
+    <canvas id="scratch" aria-hidden="true"></canvas>
+  </div>
+  <p class="hint" id="hint">Scratch to reveal</p>
+  <button id="skip" type="button">Reveal names</button>
+</section>
+
+<!-- ================= PAGE 3 : EVENTS ================= -->
+<section class="screen pink events" id="events">
+  <h2 class="head">The Celebrations</h2>
+  <div id="cards"></div>
+</section>
+
+<!-- ================= PAGE 4 : COUNTDOWN ================= -->
+<section class="screen pink count" id="count">
+  <div class="names">Chahana &amp; Aryan</div>
+  <div class="when">20th February 2027 · Udaipur</div>
+  <div id="clock"></div>
+</section>
+
+<!-- fixed UI -->
+<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">
+  <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<button class="up-btn" id="upBtn" type="button" aria-label="Back to the top" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<nav id="nav" hidden aria-label="Invitations"></nav>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="title">
+  <div class="bar"><button id="prev" aria-label="Previous invitation">‹</button><span id="title"></span><span><button id="next" aria-label="Next invitation">›</button><button id="close" aria-label="Close">×</button></span></div>
+  <div id="stage"><div id="sheet"><img id="big" alt=""><i class="door l"></i><i class="door r"></i></div></div>
+  <div class="acts" id="acts"></div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/avatar.js"></script>
+</body>
+</html>

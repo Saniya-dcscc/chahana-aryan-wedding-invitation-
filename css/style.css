@@ -1,0 +1,142 @@
+/* =========================================================
+   Chahana & Aryan — one scrolling site, every page = one full screen
+   landing -> invitation -> celebrations -> countdown
+   Works on phones, tablets, laptops, desktops, ultra-wide
+   ========================================================= */
+@font-face{font-family:Suite;src:url(../invitation/fonts/CrimsonText-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{
+  --pink:#f2d3cc;          /* baby pink of the mandap curtains */
+  --pink-deep:#e6b9b0;
+  --maroon:#6f2224; --blue:#264561; --gold:#b98a45; --ink:#454650;
+  --ivory:#fffaf0; --goldlt:#e8c98a;
+  --vh:100vh; --vh:100svh; /* small viewport height = exactly what is visible, even with mobile URL bar */
+  --pad-x:clamp(1rem,4vw,3rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--pink);overscroll-behavior-y:none}
+body{margin:0;background:var(--pink);color:var(--maroon);font:600 18px/1.35 Suite,"Crimson Text",Garamond,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:0;cursor:pointer}
+img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* every page is at least one full screen */
+.screen{position:relative;width:100%;min-height:100vh;min-height:var(--vh);scroll-snap-align:start;scroll-snap-stop:normal}
+.pink{background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2.5vh,28px) var(--pad-x)}
+
+/* ================= LANDING ================= */
+.landing{height:100vh;height:var(--vh);overflow:hidden;background:#3a2a22}
+.video-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.video-bg__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;transform:translateZ(0)}
+.video-bg__scrim{position:absolute;inset:0;background:
+  linear-gradient(to bottom,rgba(0,0,0,.25) 0,rgba(0,0,0,0) 20%),
+  linear-gradient(to top,rgba(40,22,14,.45) 0,rgba(40,22,14,0) 40%)}
+
+/* avatar: glued to the bottom edge, colour-matched to the sunset scene */
+.avatar{
+  position:absolute;z-index:2;left:50%;bottom:0;transform:translateX(-50%);
+  aspect-ratio:9/16;
+  height:min(76vh,168vw);height:min(76svh,168vw);
+  pointer-events:none;
+  /* warm, slightly softened grade so the cartoon couple picks up the golden-hour light */
+  filter:brightness(.97) saturate(.96) sepia(.1) contrast(1.02) drop-shadow(0 0 14px rgba(255,196,150,.28));
+  animation:avatarIn 1.2s ease-out both;
+}
+@media (min-aspect-ratio:1/1){ .avatar{height:min(78vh,168vw);height:78svh} }
+.avatar__poster,.avatar__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.avatar__canvas{opacity:0}
+.avatar--live .avatar__canvas{opacity:1}
+.avatar--live .avatar__poster{visibility:hidden}
+#avatarVideo{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
+@keyframes avatarIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* foreground haze: sits OVER the lower body so the couple stands in the petals/floor, not on top of it */
+.ground{position:absolute;z-index:3;left:0;right:0;bottom:0;height:24%;pointer-events:none;
+  background:
+    radial-gradient(60% 55% at 50% 100%,rgba(255,214,190,.38) 0,rgba(255,214,190,0) 70%),
+    linear-gradient(to top,rgba(86,52,38,.55) 0,rgba(120,80,60,.22) 45%,rgba(120,80,60,0) 100%)}
+
+/* ---------- fixed buttons ---------- */
+.sound-btn,.up-btn,.next{display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,250,240,.6);border-radius:999px;color:var(--ivory);background:rgba(20,14,8,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,border-color .25s,opacity .3s}
+.sound-btn,.up-btn{position:fixed;z-index:12;width:46px;height:46px;top:calc(.9rem + env(safe-area-inset-top))}
+.sound-btn{right:calc(.9rem + env(safe-area-inset-right))}
+.up-btn{left:calc(.9rem + env(safe-area-inset-left))}
+.up-btn[hidden]{display:none}
+.sound-btn:hover,.up-btn:hover,.next:hover{background:rgba(20,14,8,.55);border-color:var(--goldlt)}
+.sound-btn .icon{width:20px;height:20px;fill:currentColor}
+.up-btn svg{width:24px;height:24px}
+.sound-btn .icon--on{display:none}
+.sound-btn[aria-pressed="true"] .icon--on{display:block}
+.sound-btn[aria-pressed="true"] .icon--off{display:none}
+/* when over the pink pages, switch the buttons to maroon */
+body.on-pink .sound-btn,body.on-pink .up-btn{color:var(--maroon);background:rgba(255,246,243,.7);border-color:rgba(111,34,36,.35)}
+
+.next{position:absolute;z-index:10;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));width:52px;height:52px;margin-left:-26px;animation:nudge 1.8s ease-in-out infinite}
+.next svg{width:26px;height:26px}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ================= INVITATION ================= */
+.card{position:relative;aspect-ratio:1241/1754;
+  /* biggest card that fits both the width and the height of any screen */
+  width:min(92vw,calc((100vh - 84px) * 1241 / 1754));
+  width:min(92vw,calc((var(--vh) - 84px) * 1241 / 1754));
+  box-shadow:0 14px 34px #4a251533}
+#scratch{position:absolute;left:11.6%;top:27.2%;width:34.4%;height:15.6%;touch-action:none;cursor:crosshair;transition:opacity .8s}
+#scratch.done{opacity:0;pointer-events:none}
+.hint{text-align:center;min-height:1.4em;margin:12px 0 0;letter-spacing:.04em}
+#skip{position:absolute;left:-999px}#skip:focus{position:static;display:block;margin:6px auto}
+
+/* ================= EVENTS ================= */
+.events{justify-content:flex-start;padding-top:calc(clamp(14px,3vh,30px) + 44px);padding-bottom:96px}
+.head{margin:0 0 clamp(8px,1.6vh,16px);padding:0 52px;font-weight:600;font-size:clamp(18px,3.2vh,28px);letter-spacing:.2em;text-transform:uppercase;text-align:center}
+#cards{--cw:min(44vw,calc(((100vh - 310px) / 2) * 1241 / 1754));--cw:min(44vw,calc(((var(--vh) - 310px) / 2) * 1241 / 1754));
+  display:grid;grid-template-columns:repeat(2,var(--cw));justify-content:center;gap:clamp(12px,2.2vh,22px) clamp(12px,3vw,24px);flex:1;align-content:center}
+@media (min-aspect-ratio:5/4){
+  #cards{--cw:min(21vw,calc((var(--vh) - 255px) * 1241 / 1754));grid-template-columns:repeat(4,var(--cw))}
+}
+.ev{text-align:center;min-width:0;animation:deal .9s cubic-bezier(.2,.9,.25,1.15) backwards}
+@keyframes deal{from{opacity:0;transform:translate(var(--dx),-120px) rotate(var(--r)) scale(.6)}}
+.face{position:relative;display:block;aspect-ratio:1241/1754;box-shadow:0 8px 20px #4a251540;transition:transform .25s}
+.ev:hover .face{transform:translateY(-5px)}
+.ev span.n{display:block;margin-top:8px;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(13px,2vh,18px)}
+.door{position:absolute;top:0;bottom:0;width:50%;background-color:var(--a);background-image:linear-gradient(45deg,transparent 47%,#d6ad6466 49% 51%,transparent 53%),linear-gradient(-45deg,transparent 47%,#d6ad6466 49% 51%,transparent 53%);background-size:22px 22px;border:5px solid var(--b);outline:1px solid #d6ad64;outline-offset:-7px;backface-visibility:hidden}
+.door.l{left:0;transform-origin:left}.door.r{right:0;transform-origin:right}
+.door.l::after,.door.r::after{content:"";position:absolute;top:50%;width:12px;height:24px;margin-top:-12px;background:#d6ad64}
+.door.l::after{right:-5px;border-radius:12px 0 0 12px}.door.r::after{left:-5px;border-radius:0 12px 12px 0}
+.seen .door{display:none}
+
+/* ================= COUNTDOWN ================= */
+.count{text-align:center;padding-bottom:96px}
+.names{font-size:clamp(30px,7vh,64px);letter-spacing:.06em}
+.when{margin-top:6px;color:var(--ink);letter-spacing:.12em;text-transform:uppercase;font-size:clamp(14px,2.2vh,20px)}
+#clock{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,3vw,40px);margin-top:clamp(16px,4vh,40px);font-variant-numeric:lining-nums tabular-nums}
+#clock b{display:block;font-size:clamp(34px,8vh,72px);font-weight:600}
+#clock small{font-size:clamp(13px,2vh,18px);color:var(--ink)}
+
+/* ================= BOTTOM THUMBNAIL NAV ================= */
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--pink);border-top:1px solid var(--gold);display:flex;justify-content:center;gap:12px;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))}
+#nav[hidden]{display:none}
+#nav button{width:46px;flex:none}
+#nav .face{box-shadow:none}
+
+/* ================= VIEWER ================= */
+#viewer{position:fixed;inset:0;z-index:30;background:var(--pink);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(10px,env(safe-area-inset-left,0px));animation:fade .35s}
+#viewer[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.bar button{min-width:44px;height:44px;font-size:28px;line-height:1}
+#title{letter-spacing:.16em;text-transform:uppercase}
+#stage{flex:1;min-height:0;overflow:auto;display:flex;perspective:1400px;touch-action:pan-y pinch-zoom}
+#sheet{position:relative;margin:auto;flex:none;box-shadow:0 10px 30px #4a251540;cursor:zoom-in}
+#sheet.zoom{cursor:zoom-out}
+#stage.zoomed{touch-action:auto}
+#sheet.opening .door.l{animation:openl 1s .55s cubic-bezier(.6,0,.3,1) forwards}
+#sheet.opening .door.r{animation:openr 1s .55s cubic-bezier(.6,0,.3,1) forwards}
+#sheet:not(.opening) .door{display:none}
+@keyframes openl{to{transform:rotateY(-105deg);opacity:0}}
+@keyframes openr{to{transform:rotateY(105deg);opacity:0}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:10px;min-height:54px}
+.acts a{border:1px solid var(--maroon);padding:9px 18px;text-decoration:none;font-size:16px}
+
+@media (min-width:2200px){html{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}.next{animation:none}}
