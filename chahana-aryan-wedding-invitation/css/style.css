@@ -48,10 +48,10 @@ img{display:block;width:100%;height:auto;-webkit-user-drag:none}
 .hero__names{margin:clamp(4px,1vh,12px) 0 0;display:flex;justify-content:center;line-height:0;font-size:0}
 /* names = gold lettering drawn by a pen (outline traces, then fills), bold + glowing. Made from the Crimson outlines, so it needs no font at runtime. */
 .names{display:block;height:auto;overflow:visible}
-.names--wide{width:clamp(260px,56vw,1320px)}
-.names--tall{display:none;width:min(76vw,450px)}
+.names--wide{width:clamp(220px,46vw,1060px)}
+.names--tall{display:none;width:min(62vw,370px)}
 @media (max-width:620px) and (orientation:portrait){.names--wide{display:none}.names--tall{display:block}}
-@media (orientation:landscape) and (max-height:520px){.names--wide{width:clamp(260px,42vw,760px)}}
+@media (orientation:landscape) and (max-height:520px){.names--wide{width:clamp(220px,34vw,620px)}}
 .names .g{fill-opacity:0;stroke-dasharray:1.02 1.02;stroke-dashoffset:1.02;
   animation:nm-draw .95s calc(.7s + var(--i) * .17s) cubic-bezier(.45,0,.25,1) forwards,nm-fill .8s calc(1.25s + var(--i) * .17s) ease-out forwards}
 @keyframes nm-draw{to{stroke-dashoffset:0}}
@@ -101,7 +101,7 @@ body.on-pink .sound-btn,body.on-pink .up-btn{color:var(--maroon);background:rgba
 /* ===== phones (upright): smaller landing text, text sits lower so there is less empty sky between it and the mandap ===== */
 @media (max-width:620px) and (orientation:portrait){
   .hero{top:calc(clamp(56px,13.5vh,118px) + env(safe-area-inset-top))}
-  .names--tall{width:min(70vw,410px)}
+  .names--tall{width:min(58vw,340px)}
   .hero__eyebrow{font-size:10.5px;letter-spacing:.34em}
   .hero__date{font-size:12.5px;letter-spacing:.24em}
   .hero__place{font-size:10.5px;letter-spacing:.2em}
