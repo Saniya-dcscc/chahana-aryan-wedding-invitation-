@@ -18,14 +18,19 @@
 .names text{font-family:"DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:.01em;opacity:0;animation:nm-in 1.6s .7s ease-out forwards}
 @keyframes nm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.names text{animation:none!important;opacity:1}}
+/* names: black letters with a shiny glowing gold border by day; the gold look at night */
+.names--wide text{fill:#111;stroke:url(#goldw);stroke-width:8;paint-order:stroke fill;stroke-linejoin:round;transition:stroke-width .9s}
+.names--tall text{fill:#111;stroke:url(#goldt);stroke-width:8;paint-order:stroke fill;stroke-linejoin:round;transition:stroke-width .9s}
+#landing.night .names--wide text{fill:url(#goldw);stroke-width:0}
+#landing.night .names--tall text{fill:url(#goldt);stroke-width:0}
 /* laptop / desktop only: landing text on the left side, vertically centred */
 @media (min-width:900px) and (orientation:landscape) and (min-height:521px){
   .hero{top:50%;right:auto;left:0;width:36vw;padding:0 0 0 clamp(2rem,4vw,5rem);text-align:left;transform:translateY(calc(-50% + var(--pc) * -12px))}
   .hero__names{justify-content:flex-start}
   .names--wide{width:min(30vw,640px)}
-  .hero__eyebrow{font-size:clamp(9.5px,.85vw,13px);letter-spacing:.3em}
-  .hero__date{font-size:clamp(11px,1.15vw,17px);letter-spacing:.2em}
-  .hero__place{font-size:clamp(9.5px,.9vw,13px);letter-spacing:.18em}
+  .hero__eyebrow{font-size:clamp(11px,1.1vw,17px);letter-spacing:.3em}
+  .hero__date{font-size:clamp(14px,1.5vw,24px);letter-spacing:.2em}
+  .hero__place{font-size:clamp(11px,1.1vw,17px);letter-spacing:.18em}
   .hero__rule{margin-left:0;margin-right:auto;transform-origin:left center}
 }
 </style>
