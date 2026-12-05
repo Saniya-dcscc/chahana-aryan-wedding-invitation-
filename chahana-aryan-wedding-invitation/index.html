@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2d3cc">
+  <title>Chahana &amp; Aryan</title>
+  <link rel="preload" as="image" href="assets/img/plate.webp">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- ================= PAGE 1 : LANDING (full screen, coded scene) ================= -->
+<section class="screen landing" id="landing">
+  <!-- scene: photo plate rendered by a WebGL shader (wind, twinkle, drift) + a canvas of petals and light motes -->
+  <div class="scene" id="scene" aria-hidden="true">
+    <canvas id="glCanvas"></canvas>
+    <canvas id="fxCanvas"></canvas>
+  </div>
+
+  <div class="hero">
+    <p class="hero__eyebrow">Together with their families</p>
+    <h1 class="hero__names" aria-label="Chahana and Aryan"><span class="n n1">Chahana</span><span class="n amp">&amp;</span><span class="n n2">Aryan</span></h1>
+    <i class="hero__rule" aria-hidden="true"></i>
+    <p class="hero__date">20 &ndash; 22 February 2027</p>
+    <p class="hero__place">Ramada Resort &middot; Udaipur</p>
+  </div>
+
+  <a class="next" id="nextBtn" href="celebrations.html" aria-label="Open the celebrations">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<!-- ================= PAGE 2 : CELEBRATIONS ================= -->
+<section class="screen cele" id="celebrations">
+  <header class="chead">
+    <p class="eyebrow">20 — 22 February 2027 · Udaipur</p>
+    <h2>The Celebrations</h2>
+    <p class="sub">Every moment, a memory. Every celebration, a story.</p>
+    <svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6h46M74 6h46" stroke="#b98a45" stroke-width=".8"/><path d="M60 1l5 5-5 5-5-5z" fill="none" stroke="#b98a45"/></svg>
+    <p class="hint2">Choose a card to open the full invitation</p>
+  </header>
+  <div id="grid"></div>
+  <canvas id="curtain" aria-hidden="true"></canvas>
+</section>
+
+<!-- ================= PAGE 3 : INVITATION ================= -->
+<section class="screen invite" id="invite">
+  <div class="invite__bg" aria-hidden="true"></div>
+  <div class="cardwrap">
+    <div class="card" id="main">
+      <img src="invitation/img/invitation.jpg" alt="Wedding invitation of Chahana with Aryan, 21st and 22nd February 2027, Ramada Resort, Udaipur, Rajasthan" width="1241" height="1754">
+      <canvas id="scratch" aria-hidden="true"></canvas>
+    </div>
+    <p class="hint" id="hint">Scratch to reveal</p>
+  </div>
+  <div class="welcome">
+    <p class="w-eyebrow">With love &amp; blessings</p>
+    <h2 class="w-title">We warmly welcome you<br><em>to our wedding</em></h2>
+    <i class="w-rule" aria-hidden="true"></i>
+    <p class="w-date">20 &ndash; 22 February 2027</p>
+    <p class="w-place">Ramada Resort &middot; Udaipur</p>
+  </div>
+</section>
+
+<!-- fixed UI -->
+<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">
+  <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<button class="up-btn" id="upBtn" type="button" aria-label="Back to the top" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div id="v" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vbar"><button id="vp" type="button" aria-label="Previous invitation">‹</button><span id="vt"></span><span><button id="vn" type="button" aria-label="Next invitation">›</button><button id="vc" type="button" aria-label="Close">×</button></span></div>
+  <div class="vs" id="vs"><div id="sheet"><img id="big" alt="" width="1241" height="1754"></div></div>
+  <div class="acts"><a id="cal" target="_blank" rel="noopener">Add to Google Calendar</a></div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
