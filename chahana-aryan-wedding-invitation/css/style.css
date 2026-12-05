@@ -96,7 +96,7 @@ body.on-pink .sound-btn,body.on-pink .up-btn{color:var(--maroon);background:rgba
 #skip{position:absolute;left:-999px}#skip:focus{position:static;display:block;margin:6px auto}
 
 @media (min-width:2200px){html{font-size:20px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}.next{animation:none}.scene .drift,.scene .bob,.scene .fl{animation:none!important}.names .g{animation:none!important;stroke-dashoffset:0;fill-opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}.next{animation:none}.scene .drift,.scene .bob,.scene .fl{animation:none!important}.names text{animation:none!important;opacity:1}}
 
 /* ===== phones (upright): smaller landing text, text sits lower so there is less empty sky between it and the mandap ===== */
 @media (max-width:620px) and (orientation:portrait){
