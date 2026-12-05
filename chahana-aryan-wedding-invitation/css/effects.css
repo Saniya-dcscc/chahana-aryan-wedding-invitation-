@@ -1,0 +1,70 @@
+/* =========================================================
+   Extra effects
+   1) Landing: names written as rose lettering (js/flower-names.js)
+   2) Last page: falling rose petals + gold sparkles (js/petals.js)
+   ========================================================= */
+
+/* ---- 1) names as rose lettering ----
+   html.fx is added by a tiny inline script in index.html only when canvas exists, and removed again by
+   js/flower-names.js if anything fails — then the normal HTML names show as before. */
+.names-fx{display:none}
+html.fx .hero__names{display:block;position:relative;white-space:normal;height:clamp(56px,11vw,100px)}
+@media (orientation:landscape){html.fx .hero__names{height:clamp(60px,6.2vw,100px)}}
+/* narrow phones: "Chahana" over "& Aryan" (js/flower-names.js) so the roses stay big enough to see */
+@media (max-width:620px) and (orientation:portrait){html.fx .hero__names{height:clamp(150px,44vw,220px)}}
+/* the real text stays in the page for screen readers / search, just off-screen */
+html.fx .hero__names .n{position:absolute;left:-9999px;top:0;opacity:0;animation:none;filter:none}
+/* the canvas is bigger than the names so blooms can spill past the letters (keep in sync with padX/padY in flower-names.js) */
+html.fx .names-fx{display:block;position:absolute;left:-30px;right:-30px;top:-40px;bottom:-40px;pointer-events:none}
+
+/* ---- 2) petals on the last page ---- */
+.petals{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.petals[hidden]{display:none}
+
+/* ---- 3) SUNSET -> NIGHT on the landing, driven by scroll ----
+   js/main.js sets --p (0 = noon ... 1 = deep night) on #landing while you scroll the first "--n" screens.
+   Everything below is pure CSS reading --p, so it runs backwards too when you scroll up. */
+#landing{--p:0;--pc:clamp(0,calc((var(--p) - .3) * 2.4),1)}
+.scene{isolation:isolate}
+.scene .sun{opacity:clamp(0,calc(1 - (var(--p) - .5) * 2.2),1);transform:translateY(calc(var(--p) * 470px))}
+.scene .TINT{mix-blend-mode:multiply}
+.scene .tint{opacity:clamp(0,calc((var(--p) - .1) * 1.25),1)}
+.scene .NIGHT{mix-blend-mode:screen}
+/* warm sunset glow peaks around p = .4 */
+.scene .warm{opacity:clamp(0,calc(1 - (var(--p) - .4) * (var(--p) - .4) * 6.25),1)}
+/* magical sky: milky band, moon, three waves of stars, shooting stars */
+.scene .band{opacity:clamp(0,calc((var(--p) - .55) * 2.2),.9)}
+.scene .moon{opacity:clamp(0,calc((var(--p) - .45) * 2.6),1)}
+.scene .st1{opacity:clamp(0,calc((var(--p) - .45) * 5),1)}
+.scene .st2{opacity:clamp(0,calc((var(--p) - .6) * 5),1)}
+.scene .st3{opacity:clamp(0,calc((var(--p) - .72) * 5),1)}
+.scene .tw{animation:sc-tw 3.4s ease-in-out infinite alternate}
+@keyframes sc-tw{from{opacity:.25}to{opacity:1}}
+.scene .mt{opacity:clamp(0,calc((var(--p) - .85) * 8),1)}
+.scene .shoot{opacity:0;animation:sc-shoot 9s linear infinite}
+.scene .shoot.s2{animation-duration:13s;animation-delay:-5s}
+@keyframes sc-shoot{0%,86%{opacity:0;transform:translate(0,0)}88%{opacity:1}100%{opacity:0;transform:translate(-260px,88px)}}
+.scene .shoot{transform-box:view-box}
+/* diyas: each one lights up at its own point of the scroll (--s) */
+.scene .dyl{opacity:clamp(0,calc((var(--p) - var(--s)) * 7),1)}
+.scene .mglow{opacity:clamp(0,calc((var(--p) - .5) * 3),.85)}
+.scene .fk{transform-box:fill-box;transform-origin:center;animation:sc-flk 2.2s ease-in-out infinite alternate}
+.scene .fm{transform-box:fill-box;transform-origin:center bottom;animation:sc-flm .55s ease-in-out infinite alternate}
+.scene .rf{opacity:.55}
+@keyframes sc-flk{from{transform:scale(.9);opacity:.8}to{transform:scale(1.1);opacity:1}}
+@keyframes sc-flm{from{transform:scale(.9,1.08) rotate(-3deg)}to{transform:scale(1.05,.92) rotate(3deg)}}
+
+/* names + date fade from maroon to warm ivory as the sky darkens */
+.hero{color:rgb(calc(111 + 144 * var(--pc)) calc(34 + 210 * var(--pc)) calc(36 + 184 * var(--pc)));
+  text-shadow:0 2px 22px rgb(calc(255 - 245 * var(--pc)) calc(255 - 249 * var(--pc)) calc(255 - 215 * var(--pc)) / .7)}
+.hero .hero__eyebrow,.hero .hero__place{color:inherit}
+/* roses glow as the sky goes dark (--pc = 0 by day, 1 at night) */
+html.fx .names-fx canvas{filter:brightness(calc(1.05 + .12 * var(--pc))) saturate(calc(1.1 + .3 * var(--pc))) contrast(1.04)
+  drop-shadow(0 0 calc(1px + 4px * var(--pc)) rgba(255,90,125,calc(.85 * var(--pc))))
+  drop-shadow(0 0 calc(2px + 24px * var(--pc)) rgba(255,45,95,calc(.7 * var(--pc))))}
+/* lotuses glow at night: copies in the NIGHT layer (above the dark tint) fade in with the sunset */
+.scene .lgl{opacity:clamp(0,calc((var(--p) - .4) * 3),1);transform-box:fill-box;transform-origin:center;animation:sc-lg 3.4s ease-in-out infinite alternate}
+.scene .lit{opacity:clamp(0,calc((var(--p) - .4) * 2.4),.8)}
+@keyframes sc-lg{from{transform:scale(.9)}to{transform:scale(1.12)}}
+
+@media (prefers-reduced-motion:reduce){.scene .tw,.scene .shoot,.scene .fk,.scene .fm,.scene .lgl{animation:none!important}.scene .tw{opacity:.8}}
