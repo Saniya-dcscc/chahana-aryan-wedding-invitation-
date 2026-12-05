@@ -1,0 +1,92 @@
+/* =========================================================
+   Chahana & Aryan — one scrolling site, every page = one full screen
+   landing -> invitation -> celebrations -> countdown
+   Works on phones, tablets, laptops, desktops, ultra-wide
+   ========================================================= */
+@font-face{font-family:Suite;src:url(../invitation/fonts/CrimsonText-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{
+  --pink:#f2d3cc;          /* baby pink of the mandap curtains */
+  --pink-deep:#e6b9b0;
+  --maroon:#6f2224; --blue:#264561; --gold:#b98a45; --ink:#454650;
+  --ivory:#fffaf0; --goldlt:#e8c98a;
+  --vh:100vh; --vh:100svh; /* small viewport height = exactly what is visible, even with mobile URL bar */
+  --pad-x:clamp(1rem,4vw,3rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--pink);overscroll-behavior-y:none}
+body{margin:0;background:var(--pink);color:var(--maroon);font:600 18px/1.35 Suite,"Crimson Text",Garamond,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:0;cursor:pointer}
+img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* every page is at least one full screen */
+.screen{position:relative;width:100%;min-height:100vh;min-height:var(--vh);scroll-snap-align:start;scroll-snap-stop:normal}
+.pink{background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2.5vh,28px) var(--pad-x)}
+
+/* ================= LANDING (full-screen video) ================= */
+.landing{height:100vh;height:var(--vh);overflow:hidden;background:#1e0d08}
+.scene{position:absolute;inset:0;overflow:hidden;background:#1e0d08 url(../assets/video/poster-desktop.jpg) 50% 45%/cover no-repeat}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;pointer-events:none}
+/* soft shading so the lettering reads on any screen */
+.scene::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(to top,rgba(30,13,8,.80) 0,rgba(30,13,8,.38) 30%,rgba(30,13,8,0) 56%),
+  linear-gradient(to bottom,rgba(30,13,8,.28) 0,rgba(30,13,8,0) 16%)}
+@media (max-aspect-ratio:1/1){
+  /* phones: the 3:4 video sits at the top, melts into the dark base, and the names live on that base */
+  .landing{--vidh:min(calc(var(--vh) * .80),calc(100vw * 1434 / 1080))}
+  .scene{inset:0 0 auto 0;height:var(--vidh);background:#1e0d08 url(../assets/video/poster-mobile.jpg) 50% 30%/cover no-repeat}
+  .scene video{height:100%;object-position:50% 30%}
+  .scene::after{background:
+    linear-gradient(to top,#1e0d08 0,rgba(30,13,8,.85) 14%,rgba(30,13,8,0) 46%),
+    linear-gradient(to bottom,rgba(30,13,8,.30) 0,rgba(30,13,8,0) 14%)}
+}
+
+.hero{position:absolute;z-index:4;left:0;right:0;bottom:calc(clamp(76px,13vh,132px) + env(safe-area-inset-bottom));padding:0 var(--pad-x);text-align:center;color:#fff6e4;pointer-events:none;text-shadow:0 2px 24px rgba(30,10,4,.55)}
+.hero p{margin:0}
+.hero__eyebrow{font-size:clamp(11px,1.5vw,15px);letter-spacing:.42em;text-transform:uppercase;color:#f1d9a8;opacity:0;animation:rise 1.4s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.hero__names{margin:clamp(6px,1.4vh,14px) 0 0;display:flex;justify-content:center;align-items:baseline;gap:.28em;white-space:nowrap;font-weight:600;font-size:clamp(40px,10.6vw,132px);line-height:1.02;letter-spacing:.04em}
+@media (orientation:landscape){.hero{bottom:calc(clamp(62px,8vh,96px) + env(safe-area-inset-bottom))}.hero__names{font-size:clamp(42px,5.2vw,100px)}}
+.hero__names .n{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.22em) scale(1.04);letter-spacing:.3em;
+  animation:nameIn 1.9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero__names .n1{animation-delay:.9s}.hero__names .amp{animation-delay:1.35s;color:var(--goldlt);font-style:italic;font-weight:400;font-size:.62em}.hero__names .n2{animation-delay:1.7s}
+.hero__rule{display:block;width:min(240px,48vw);height:1px;margin:clamp(10px,2vh,20px) auto;background:linear-gradient(90deg,transparent,var(--goldlt),transparent);transform:scaleX(0);animation:rule 1.6s 2.3s cubic-bezier(.3,.7,.2,1) forwards}
+.hero__date,.hero__place{opacity:0;letter-spacing:.3em;text-transform:uppercase;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero__date{font-size:clamp(13px,1.9vw,21px);animation-delay:2.5s}
+.hero__place{margin-top:.5em;font-size:clamp(10px,1.35vw,14px);color:#f1d9a8;animation-delay:2.8s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes nameIn{to{opacity:1;filter:blur(0);transform:none;letter-spacing:.04em}}
+@keyframes rule{to{transform:scaleX(1)}}
+
+/* ---------- fixed buttons ---------- */
+.sound-btn,.up-btn,.next{display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,250,240,.6);border-radius:999px;color:var(--ivory);background:rgba(20,14,8,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,border-color .25s,opacity .3s}
+.sound-btn,.up-btn{position:fixed;z-index:12;width:46px;height:46px;top:calc(.9rem + env(safe-area-inset-top))}
+.sound-btn{right:calc(.9rem + env(safe-area-inset-right))}
+.up-btn{left:calc(.9rem + env(safe-area-inset-left))}
+.up-btn[hidden]{display:none}
+.sound-btn:hover,.up-btn:hover,.next:hover{background:rgba(20,14,8,.55);border-color:var(--goldlt)}
+.sound-btn .icon{width:20px;height:20px;fill:currentColor}
+.up-btn svg{width:24px;height:24px}
+.sound-btn .icon--on{display:none}
+.sound-btn[aria-pressed="true"] .icon--on{display:block}
+.sound-btn[aria-pressed="true"] .icon--off{display:none}
+/* when over the pink pages, switch the buttons to maroon */
+body.on-pink .sound-btn,body.on-pink .up-btn{color:var(--maroon);background:rgba(255,246,243,.7);border-color:rgba(111,34,36,.35)}
+
+.next{position:absolute;z-index:10;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));width:52px;height:52px;margin-left:-26px;animation:nudge 1.8s ease-in-out infinite}
+.next svg{width:26px;height:26px}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ================= INVITATION ================= */
+.card{position:relative;aspect-ratio:1241/1754;
+  /* biggest card that fits both the width and the height of any screen */
+  width:min(92vw,calc((100vh - 84px) * 1241 / 1754));
+  width:min(92vw,calc((var(--vh) - 84px) * 1241 / 1754));
+  box-shadow:0 14px 34px #4a251533}
+#scratch{position:absolute;left:11.6%;top:27.2%;width:34.4%;height:15.6%;touch-action:none;cursor:crosshair;transition:opacity .8s}
+#scratch.done{opacity:0;pointer-events:none}
+.hint{text-align:center;min-height:1.4em;margin:12px 0 0;letter-spacing:.04em}
+#skip{position:absolute;left:-999px}#skip:focus{position:static;display:block;margin:6px auto}
+
+@media (min-width:2200px){html{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}.next{animation:none}}
